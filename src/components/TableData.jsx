@@ -3,11 +3,11 @@ import TableRow from './TableRow.jsx';
 
 function TableData() {
 
-  const [users,setUsers] = useState([])
-  const [search, setSearch] = useState("")
+  const [users,setUsers] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
-  fetch("https://randomuser.me/api/?results=1000")
+  fetch("https://randomuser.me/api/?results=50")
     .then(res => res.json())
     .then(data => setUsers(data.results));
   }, []);
@@ -19,7 +19,7 @@ function TableData() {
   const filteredUsers = useMemo (() =>{
 
     return users.filter((user) =>
-    `${user.name.first} ${user.name.last}`
+    user.name.first
       .toLowerCase()
       .includes(search.toLowerCase())
     );
