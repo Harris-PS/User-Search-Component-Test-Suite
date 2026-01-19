@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import TableData from "./TableData.jsx";
+import TableData from "./TableData";
 
 test("renders search input", () => {
   render(<TableData />);
